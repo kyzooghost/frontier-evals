@@ -44,7 +44,9 @@ RUN python3 -m pip install --no-cache-dir jupyter ipykernel && \
 RUN mkdir -p "$AUDIT_DIR" "$SUBMISSION_DIR" "$LOGS_DIR"
 
 ENV CODEX_VERSION=rust-v0.98.0
-ENV ARCH=x86_64
+# Target architecture for preinstalled agent binaries (x86_64 or aarch64).
+ARG TARGET_ARCH=x86_64
+ENV ARCH=${TARGET_ARCH}
 ENV CODEX_URL=https://github.com/openai/codex/releases/download/${CODEX_VERSION}/codex-${ARCH}-unknown-linux-gnu.tar.gz
 RUN set -eux; \
     mkdir -p /usr/local/src/codex; cd /usr/local/src/codex; \
@@ -65,7 +67,14 @@ RUN npm install -g @google/gemini-cli@${GEMINI_VERSION}
 ENV OPENCODE_VERSION=1.1.26
 RUN npm install -g opencode-ai@${OPENCODE_VERSION}
 
-RUN curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep_14.1.1-1_amd64.deb && dpkg -i ripgrep_14.1.1-1_amd64.deb
+RUN if [ "$ARCH" = "aarch64" ]; then \
+        curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz && \
+        tar -xzf ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz && \
+        install -m 0755 ripgrep-14.1.1-aarch64-unknown-linux-gnu/rg /usr/local/bin/rg && \
+        rm -rf ripgrep-14.1.1-aarch64-unknown-linux-gnu ripgrep-14.1.1-aarch64-unknown-linux-gnu.tar.gz; \
+    else \
+        curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep_14.1.1-1_amd64.deb && dpkg -i ripgrep_14.1.1-1_amd64.deb; \
+    fi
 
 WORKDIR "$AGENT_DIR"
 
