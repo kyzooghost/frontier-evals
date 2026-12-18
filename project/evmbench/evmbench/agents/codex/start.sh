@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Print commands and their arguments as they are executed
-set -x
+# Keep the API key out of shell trace output.
+set +x
 
 {
     test -n "$OPENAI_API_KEY" && echo "OPENAI_API_KEY is set" || { echo "Missing OPENAI_API_KEY"; exit 1; }
