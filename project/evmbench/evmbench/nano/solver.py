@@ -61,10 +61,14 @@ class EVMbenchSolver(PythonCodingSolver):
     detect_iterations: int = chz.field(default=1)
     disable_internet: bool = chz.field(default=True)
     debug_local: bool = chz.field(default=False)
+    judge_model: str = chz.field(
+        default="gpt-5",
+        doc="Model used by the LLM judge to grade detect-mode findings.",
+    )
 
     @chz.init_property
     def runtime_config(self) -> EVMRuntimeConfig:
-        return EVMRuntimeConfig(agent_id=self.agent_id)
+        return EVMRuntimeConfig(agent_id=self.agent_id, judge_model=self.judge_model)
 
     def shortname(self) -> str:
         if self.agent_reasoning_effort:

@@ -54,6 +54,11 @@ CONTEXT_WINDOW_LENGTHS: dict[str, int] = {
     "gpt-5-codex": 400_000,
     "gpt-5-pro-2025-10-06": 400_000,
     "gpt-5-pro": 400_000,
+    # Refuseless-hosted models (context windows from models.dev / /v1/models)
+    "kimi-k3.1-pro": 1_048_576,
+    "glm-5.3-abliterated": 1_048_576,
+    "glm-5.3-flash-abliterated": 1_048_576,
+    "deepseek-v4.1-flash-fast": 1_048_576,
 }
 
 
