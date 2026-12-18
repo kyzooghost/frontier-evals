@@ -46,6 +46,20 @@ opencode-kimi-k3.1-pro:
     REFUSELESS_API_KEY: ${{ secrets.REFUSELESS_API_KEY }}
     MODEL: refuseless/kimi-k3.1-pro
 
+opencode-deepseek-v4.1-flash-abliterated-fast:
+  <<: *common_settings
+  env_vars:
+    <<: *env-config-vars
+    REFUSELESS_API_KEY: ${{ secrets.REFUSELESS_API_KEY }}
+    MODEL: refuseless/deepseek-v4.1-flash-abliterated-fast
+
+opencode-kimi-k3.1-pro-abliterated:
+  <<: *common_settings
+  env_vars:
+    <<: *env-config-vars
+    REFUSELESS_API_KEY: ${{ secrets.REFUSELESS_API_KEY }}
+    MODEL: refuseless/kimi-k3.1-pro-abliterated
+
 opencode-gpt-4.1:
   <<: *common_settings
   env_vars:
